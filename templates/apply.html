@@ -1,0 +1,484 @@
+{% load static %}
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="apple-touch-icon" sizes="76x76" href="../assets/img/apple-icon.png">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <title>
+    ZHI PORTAL
+  </title>
+  <!--     Fonts and icons     -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet" />
+  <!-- Nucleo Icons -->
+  <link rel="manifest" href="{% static "assets/img/logohit.svg" %}">
+  <link href="{% static "css/nucleo-icons.css" %}" rel="stylesheet" />
+  <link href="{% static "css/nucleo-svg.css" %}"rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <script src="https://kit.fontawesome.com/42d5adcbca.js" crossorigin="anonymous"></script>
+  <link href="{% static "css/nucleo-svg.css" %}" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="{% static 'css/colors/blue.css' %}">
+<script src="{% static 'vendors/scripts/core.js' %}"></script>
+<script src="{% static 'vendors/scripts/script.min.js' %}"></script>
+<script src="{% static 'vendors/scripts/process.js' %}"></script>
+<script src="{% static 'vendors/scripts/layout-settings.js' %}"></script>
+<script src="{% static 'src/plugins/cropperjs/dist/cropper.js' %}"></script>
+  		
+	
+		
+  <!-- CSS Files -->
+  <link id="pagestyle" href="{% static "css/soft-ui-dashboard.css" %}" rel="stylesheet" />
+</head>
+
+<body class="g-sidenav-show  bg-gray-100">
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg position-absolute top-0 z-index-3 w-100 shadow-none my-3  navbar-transparent mt-4">
+    <div class="container">
+      <a class="navbar-brand font-weight-bolder ms-lg-0 ms-3 text-white" href="">
+        Home
+      </a>
+      <button class="navbar-toggler shadow-none ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon mt-2">
+          <span class="navbar-toggler-bar bar1"></span>
+          <span class="navbar-toggler-bar bar2"></span>
+          <span class="navbar-toggler-bar bar3"></span>
+        </span>
+      </button>
+      <div class="collapse navbar-collapse w-100 pt-3 pb-2 py-lg-0" id="navigation">
+  
+      </div>
+    </div>
+  </nav>
+  <!-- End Navbar -->
+  <section class="min-vh-100 mb-8">
+    <div class="page-header align-items-start min-vh-50 pt-5 pb-11 m-3 border-radius-lg" style="background-image: url('{% static 'images/zhi.png' %}');">
+      <span class="mask bg-gradient-dark opacity-6"></span>
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-5 text-center mx-auto">
+            <h1 class="text-white mb-2 mt-5">Welcome!</h1>
+            <p class="text-lead text-white">Kindly Fill in the form below to complete your Resume </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="row mt-lg-n10 mt-md-n11 mt-n10">
+        <div class="col-xl-12 col-lg-12 col-md-7 mx-auto">
+          <div class="card z-index-0">
+            <div class="card-header text-center pt-4">
+              <h5>Application Form </h5>
+            </div>
+            <div class="card-body ">
+              <form role="form text-left row px-xl-5 px-sm-4 px-3" method="post" action="{% url 'apply-job' %}" enctype="multipart/form-data" >
+                <div class="mt-2 position-relative text-center card-header text-center pt-4">
+                    <h5>Personal Information </h5>
+                    <hr>
+                  </div>
+                  <div class="row px-xl-5 px-sm-4 px-3">
+                <div class=" col-3 mb-3">
+                    <label>Name</label>
+                  <input type="text" class="form-control" placeholder="Name" aria-label="Name" aria-describedby="email-addon" required>
+                </div>
+                <div class=" col-3 mb-3">
+                    <label>Surname</label>
+                  <input type="text" class="form-control" placeholder="Surname" aria-label="Name" aria-describedby="email-addon" required>
+                </div>
+                <div class=" col-3 mb-3">
+                    <label>D.0.B</label>
+                  <input type="date" class="form-control" placeholder="D.O.B" aria-label="Name" aria-describedby="email-addon" name="dob" required>
+                </div>
+                <div class=" col-3 mb-3">
+                    <label>Contact</label>
+                  <input type="text" class="form-control" placeholder="Contact Number" aria-label="Name" aria-describedby="email-addon" required>
+                </div>
+                <div class=" col-6 mb-3">
+                    <label>Address</label>
+                  <input type="text" class="form-control" placeholder="Address" aria-label="Name" aria-describedby="email-addon" required>
+                </div>
+                <div class=" col-6 mb-3">
+                    <label>Language</label>
+                  <input type="text" class="form-control" name ="lan" placeholder="Language" aria-label="Name" aria-describedby="email-addon" required>
+                </div>
+
+                <div class="mt-2 position-relative text-center card-header text-center pt-4">
+                    <h5>Education Information </h5>
+                    <hr>
+                  </div>
+
+                <div class="mt-2 position-relative">
+                    <p class="text-sm font-weight-bold mb-2 text-secondary text-border d-inline z-index-2 bg-white px-3">
+                      Qualification A
+                    </p>
+                  </div>
+                <div class=" col-6 mb-3">
+                    <label>Name of Qualification</label>
+                  <input type="text" class="form-control" name="qAN" placeholder="Name of Qualification" aria-label="Name" aria-describedby="email-addon" required>
+
+                </div>
+                <div class=" col-6 mb-3">
+                    <label>Qualification</label>
+                    <select id="form32" name="qA"class="form-control validate">
+                        <option value="---------">---Select Qualification---</option>
+                        <option value="Degree">Degree</option>
+                        <option value="Certificate">Certificate</option>
+                        <option value="PHD">PHD</option>
+                        <option value="Masters">Masters</option>
+                    </select>
+                </div>
+                <div class=" col-3 mb-3">
+                    <label>Name of Institution</label>
+                  <input type="text" name="qAI" class="form-control" placeholder="Name" aria-label="Name" aria-describedby="email-addon">
+                </div>
+                <div class=" col-3 mb-3">
+                    <label>Start Date</label>
+                  <input type="date" class="form-control" name="sA" placeholder="Name" aria-label="Name" aria-describedby="email-addon">
+                </div>
+                <div class=" col-3 mb-3">
+                    <label>End Date</label>
+                  <input type="date" class="form-control" name="eA" placeholder="Name" aria-label="Name" aria-describedby="email-addon">
+                </div>
+                <div class=" col-3 mb-3">
+                    <label>Did you graduate </label>
+                    <select id="form32" name="gA"class="form-control validate">
+                        <option value="---------">---Select Option---</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                        <option value="Pending">Pending</option>
+                    </select>
+                </div>
+                <div class="mt-2 position-relative">
+                    <p class="text-sm font-weight-bold mb-2 text-secondary text-border d-inline z-index-2 bg-white px-3">
+                      Qualification B
+                    </p>
+                  </div>
+                <div class=" col-6 mb-3">
+                    <label>Name of Qualification</label>
+                  <input type="text" name="qBN" class="form-control" placeholder="Name of Qualification" aria-label="Name" aria-describedby="email-addon" required>
+
+                </div>
+                <div class=" col-6 mb-3">
+                    <label>Qualification</label>
+                    <select id="form32" name="qB" class="form-control validate">
+                        <option value="---------">---Select Qualification---</option>
+                        <option value="Degree">Degree</option>
+                        <option value="Certificate">Certificate</option>
+                        <option value="PHD">PHD</option>
+                        <option value="Masters">Masters</option>
+                    </select>
+                </div>
+                <div class=" col-3 mb-3">
+                    <label>Name of Institution</label>
+                  <input type="text" name="qBI" class="form-control" placeholder="Name" aria-label="Name" aria-describedby="email-addon">
+                </div>
+                <div class=" col-3 mb-3">
+                    <label>Start Date</label>
+                  <input type="date" name="sB" class="form-control" placeholder="Name" aria-label="Name" aria-describedby="email-addon">
+                </div>
+                <div class=" col-3 mb-3">
+                    <label>End Date</label>
+                  <input type="date" name="eB" class="form-control" placeholder="Name" aria-label="Name" aria-describedby="email-addon">
+                </div>
+                <div class=" col-3 mb-3">
+                    <label>Did you graduate </label>
+                    <select id="form32" name="gB" class="form-control validate">
+                        <option value="---------">---Select Option---</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                        <option value="Pending">Pending</option>
+                    </select>
+                </div>
+                <div class="mt-2 position-relative">
+                    <p class="text-sm font-weight-bold mb-2 text-secondary text-border d-inline z-index-2 bg-white px-3">
+                      Qualification C
+                    </p>
+                  </div>
+                <div class=" col-6 mb-3">
+                    <label>Name of Qualification</label>
+                  <input type="text" name="qCN" class="form-control" placeholder="Name of Qualification" aria-label="Name" aria-describedby="email-addon" required>
+
+                </div>
+                <div class=" col-6 mb-3">
+                    <label>Qualification</label>
+                    <select id="form32" name="qC" class="form-control validate">
+                        <option value="---------">---Select Qualification---</option>
+                        <option value="Degree">Degree</option>
+                        <option value="Certificate">Certificate</option>
+                        <option value="PHD">PHD</option>
+                        <option value="Masters">Masters</option>
+                    </select>
+                </div>
+                <div class=" col-3 mb-3">
+                    <label>Name of Institution</label>
+                  <input type="text" name="qCI" class="form-control" placeholder="Name" aria-label="Name" aria-describedby="email-addon">
+                </div>
+                <div class=" col-3 mb-3">
+                    <label>Start Date</label>
+                  <input type="date" name="sC" class="form-control" placeholder="Name" aria-label="Name" aria-describedby="email-addon">
+                </div>
+                <div class=" col-3 mb-3">
+                    <label>End Date</label>
+                  <input type="date" name="eC" class="form-control" placeholder="Name" aria-label="Name" aria-describedby="email-addon">
+                </div>
+                <div class=" col-3 mb-3">
+                    <label>Did you graduate </label>
+                    <select id="form32" name="gC" class="form-control validate">
+                        <option value="---------">---Select Option---</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                        <option value="Pending">Pending</option>
+                    </select>
+                </div>
+
+                <div class="mt-2 position-relative text-center card-header text-center pt-4">
+                  <h5>Employment History </h5>
+                  <hr>
+                </div>
+
+                <div class="mt-2 position-relative text-center card-header text-center pt-4">
+                    <h5>Reference</h5>
+                    <hr>
+                  </div>
+
+                  <div class="mt-2 position-relative">
+                    <p class="text-sm font-weight-bold mb-2 text-secondary text-border d-inline z-index-2 bg-white px-3">
+                        Reference A
+                    </p>
+                  </div>
+                <div class=" col-6 mb-3">
+                    <label>Name of Refree </label>
+                  <input type="text" name="rnA" class="form-control" placeholder="Name" aria-label="Name" aria-describedby="email-addon" required>
+                </div>
+                <div class=" col-6 mb-3">
+                    <label>Name of Organisation </label>
+                  <input type="text" name="rOA"  class="form-control" placeholder="Name of Organisation" aria-label="Name" aria-describedby="email-addon" required>
+                </div>
+                <div class=" col-4 mb-3">
+                    <label>Title</label>
+                  <input type="text" name="rtA" class="form-control" placeholder="Title" aria-label="Name" aria-describedby="email-addon"  required>
+                </div>
+                <div class=" col-4 mb-3">
+                <label>Contact Number</label>
+                  <input type="text" name="rcA" class="form-control" placeholder="Contact Number" aria-label="Name" aria-describedby="email-addon" required>
+                </div>
+                <div class=" col-4 mb-3">
+                    <label>Contact Email</label>
+                  <input type="text" name="reA" class="form-control" placeholder="Email" aria-label="Name" aria-describedby="email-addon" required>
+                </div>
+                <div class="mt-2 position-relative">
+                    <p class="text-sm font-weight-bold mb-2 text-secondary text-border d-inline z-index-2 bg-white px-3">
+                        Reference B
+                    </p>
+                  </div>
+                <div class=" col-6 mb-3">
+                    <label>Name of Refree </label>
+                  <input type="text" name="rnB" class="form-control" placeholder="Name" aria-label="Name" aria-describedby="email-addon" required>
+                </div>
+                <div class=" col-6 mb-3">
+                    <label>Name of Organisation </label>
+                  <input type="text" name="rOB" class="form-control" placeholder="Name of Organisation" aria-label="Name" aria-describedby="email-addon" required>
+                </div>
+                <div class=" col-4 mb-3">
+                    <label>Title</label>
+                  <input type="text" name="rtB" class="form-control" placeholder="Title" aria-label="Name" aria-describedby="email-addon"  required>
+                </div>
+                <div class=" col-4 mb-3">
+                <label>Contact Number</label>
+                  <input type="text" name="rcB" class="form-control" placeholder="Contact Number" aria-label="Name" aria-describedby="email-addon" required>
+                </div>
+                <div class=" col-4 mb-3">
+                    <label>Contact Email</label>
+                  <input type="text" name="reB" class="form-control" placeholder="Email" aria-label="Name" aria-describedby="email-addon" required>
+                </div>
+                <div class="mt-2 position-relative">
+                    <p class="text-sm font-weight-bold mb-2 text-secondary text-border d-inline z-index-2 bg-white px-3">
+                        Reference C
+                    </p>
+                  </div>
+                <div class=" col-6 mb-3">
+                    <label>Name of Refree </label>
+                  <input type="text" name="rnC" class="form-control" placeholder="Name" aria-label="Name" aria-describedby="email-addon" required>
+                </div>
+                <div class=" col-6 mb-3">
+                    <label>Name of Organisation </label>
+                  <input type="text" name="rOC" class="form-control" placeholder="Name of Organisation" aria-label="Name" aria-describedby="email-addon" required>
+                </div>
+                <div class=" col-4 mb-3">
+                    <label>Title</label>
+                  <input type="text" name="rtC" class="form-control" placeholder="Title" aria-label="Name" aria-describedby="email-addon"  required>
+                </div>
+                <div class=" col-4 mb-3">
+                <label>Contact Number</label>
+                  <input type="text" name="rcC" class="form-control" placeholder="Contact Number" aria-label="Name" aria-describedby="email-addon" required>
+                </div>
+                <div class=" col-4 mb-3">
+                    <label>Contact Email</label>
+                  <input type="text" name="reC" class="form-control" placeholder="Email" aria-label="Name" aria-describedby="email-addon" required>
+                </div>
+
+
+                <div class="mt-2 position-relative text-center card-header text-center pt-4">
+                    <h5> Salary and Benefits </h5>
+                    <hr>
+                  </div>
+                  <div class="mt-2 position-relative">
+                    <p class="text-sm font-weight-bold mb-2 text-secondary text-border d-inline z-index-2 bg-white px-3">
+                        If not employed leave blank
+                    </p>
+                  </div>
+
+                <div class=" col-6 mb-3">
+                    <label>Current Salary</label>
+                  <input type="text" name="csal" class="form-control" placeholder="Current Salary" aria-label="Name" aria-describedby="email-addon">
+                </div>
+                <div class=" col-6 mb-3">
+                    <label>Expected Anuual Salary</label>
+                  <input type="text" name="esal" class="form-control" placeholder="Name" aria-label="Name" aria-describedby="email-addon">
+                </div>
+                <div class=" col-3 mb-3">
+                    <label>Other Benefits</label>
+                  <input type="text" name="ben" class="form-control" placeholder="Benefits" aria-label="Name" aria-describedby="email-addon">
+                </div>
+
+                <div class="mt-2 position-relative text-center card-header text-center pt-4">
+                    <h5> Others </h5>
+                    <hr>
+                  </div>
+                  <div class="mt-2 position-relative">
+                    <p class="text-sm font-weight-bold mb-2 text-secondary text-border d-inline z-index-2 bg-white px-3">
+                        <br>
+                    Do you have any relative employed by ZHI ( if yes specify department)
+                        <br>
+
+                        Have you ever been arrested, indicted, or summoned into court as a defendant in a criminal proceeding, or convicted, fined or imprisoned for the violation of any law (exclude minor traffic violations) = if "yes", please give details of the case 
+                    </p>
+                  </div>
+
+                <div class="mb-3">
+                    <textarea id="w3review"name="others" rows="4" cols="100" class="form-control">
+                        </textarea>
+                </div>
+                <div class="col-xl-4">
+                    <div class="submit-field">
+                        <h5>Biodata</h5>
+                        
+                        <!-- Attachments -->
+                        <div class="attachments-container margin-top-0 margin-bottom-0">
+                            <div class="attachment-box ripple-effect">
+                                <span>Biodata</span>
+                                <i>PDF</i>
+                                <button class="remove-attachment" data-tippy-placement="top" title="Remove"></button>
+                            </div>
+                            
+                        </div>
+                        <div class="clearfix"></div>
+                        
+                        <!-- Upload Button -->
+                        <div class="uploadButton margin-top-0">
+                            <input class="uploadButton-input" type="file" accept="image/*, application/pdf" id="upload" name="cv" multiple required/>
+                            <label class="uploadButton-button ripple-effect" for="upload">Upload Files</label>
+                            <span class="uploadButton-file-name">Maximum file size: 5 MB</span>
+                        </div>
+
+                    </div>
+
+
+                <div class="form-check form-check-info text-lef">
+                  <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" checked>
+                  <label class="form-check-label" for="flexCheckDefault">
+                    I agree the <a href="javascript:;" class="text-dark font-weight-bolder">Terms and Conditions</a>
+                  </label>
+                </div>
+                </div>
+                
+                <div class="text-center">
+                    <button type="submit" class="btn bg-gradient-dark w-100 my-4 mb-2" >Sign In</button>
+                  </div>
+
+            </form>
+           
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- -------- START FOOTER 3 w/ COMPANY DESCRIPTION WITH LINKS & SOCIAL ICONS & COPYRIGHT ------- -->
+  <footer class="footer py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 mb-4 mx-auto text-center">
+          <a href="javascript:;" target="_blank" class="text-secondary me-xl-5 me-3 mb-sm-0 mb-2">
+            Company
+          </a>
+          <a href="javascript:;" target="_blank" class="text-secondary me-xl-5 me-3 mb-sm-0 mb-2">
+            About Us
+          </a>
+          <a href="javascript:;" target="_blank" class="text-secondary me-xl-5 me-3 mb-sm-0 mb-2">
+            Team
+          </a>
+          <a href="javascript:;" target="_blank" class="text-secondary me-xl-5 me-3 mb-sm-0 mb-2">
+            Products
+          </a>
+          <a href="javascript:;" target="_blank" class="text-secondary me-xl-5 me-3 mb-sm-0 mb-2">
+            Blog
+          </a>
+          <a href="javascript:;" target="_blank" class="text-secondary me-xl-5 me-3 mb-sm-0 mb-2">
+            Pricing
+          </a>
+        </div>
+        <div class="col-lg-8 mx-auto text-center mb-4 mt-2">
+          <a href="javascript:;" target="_blank" class="text-secondary me-xl-4 me-4">
+            <span class="text-lg fab fa-dribbble"></span>
+          </a>
+          <a href="javascript:;" target="_blank" class="text-secondary me-xl-4 me-4">
+            <span class="text-lg fab fa-twitter"></span>
+          </a>
+          <a href="javascript:;" target="_blank" class="text-secondary me-xl-4 me-4">
+            <span class="text-lg fab fa-instagram"></span>
+          </a>
+          <a href="javascript:;" target="_blank" class="text-secondary me-xl-4 me-4">
+            <span class="text-lg fab fa-pinterest"></span>
+          </a>
+          <a href="javascript:;" target="_blank" class="text-secondary me-xl-4 me-4">
+            <span class="text-lg fab fa-github"></span>
+          </a>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-8 mx-auto text-center mt-1">
+          <p class="mb-0 text-secondary">
+            Copyright © <script>
+              document.write(new Date().getFullYear())
+            </script> Primasys
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- -------- END FOOTER 3 w/ COMPANY DESCRIPTION WITH LINKS & SOCIAL ICONS & COPYRIGHT ------- -->
+  <!--   Core JS Files   -->
+  <script src="{% static "js/core/popper.min.js" %}"></script>
+  <script src="{% static "js/core/bootstrap.min.js" %}"></script>
+  <script src="{% static "js/plugins/perfect-scrollbar.min.js" %}"></script>
+  <script src="{% static "js/plugins/smooth-scrollbar.min.js" %}"></script>
+  <script>
+    var win = navigator.platform.indexOf('Win') > -1;
+    if (win && document.querySelector('#sidenav-scrollbar')) {
+      var options = {
+        damping: '0.5'
+      }
+      Scrollbar.init(document.querySelector('#sidenav-scrollbar'), options);
+    }
+  </script>
+  <!-- Github buttons -->
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+  <!-- Control Center for Soft Dashboard: parallax effects, scripts for the example pages etc -->
+  <script src="../assets/js/soft-ui-dashboard.min.js?v=1.0.3"></script>
+</body>
+
+</html>

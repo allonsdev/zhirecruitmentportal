@@ -1,0 +1,66 @@
+{% load static %} {% load static i18n %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Include the Bulma CSS framework for styling -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.3/css/bulma.min.css">
+    <title>ZHI Vacancy Form</title>
+</head>
+
+<body>
+    <section class="hero is-small is-dark mb-4">
+        <div class="hero-body">
+            <h4 class="title is-4">ZHI</h4>
+            <p class="subtitle is-4">
+                Vacancy Form
+            </p>
+        </div>
+    </section>
+
+    {% load widget_tweaks %}
+    <div class="container">
+        <div class="block">
+            <div class="column col-12">
+                <form method="POST">
+                <div class="container-fluid">
+                    <h4 class="title is-4">Kindly Fill the form below</h4>
+                    <div class="columns is-centered">
+                        <div class="column col-11">
+                           {% for field in form %}
+                            <div class="field">
+                                <label class="label">{{field.label}}</label>
+                                <div class="control has-icons-left has-icons-right">
+                                    {{ field|add_class:"input is-success" }}
+                                    <span class="icon is-small is-right">
+                                        <i class="fas fa-check"></i>
+                                      </span>
+                                </div>
+
+                              </div>
+                            {% endfor %}
+                        </div>
+                        <div class="column col-1">
+                        </div>
+
+                      </div
+                </div>
+                    
+                    <div class="columns is-centered">
+                        <div class="column has-text-centered is-2">
+                        <button class="button is-success is-medium mt-5" type="submit">Save</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</body>
+
+</html>
+
+

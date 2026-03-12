@@ -1,0 +1,460 @@
+{% load static %}
+{% load static i18n %}
+<!doctype html>
+<html lang="en">
+	<head>
+
+		<!-- Basic Page Needs
+		================================================== -->
+		<title>ZHI PORTAL</title>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+		
+		<!-- CSS
+		================================================== -->
+		<link rel="stylesheet" href="{% static 'css/style.css' %}">
+		<link rel="stylesheet" href="{% static 'css/colors/blue.css' %}">
+		
+	
+</head
+<body class="gray">
+
+<!-- Wrapper -->
+<div id="wrapper">
+
+<!-- Header Container
+================================================== -->
+<header id="header-container" class="fullwidth dashboard-header not-sticky">
+
+	<!-- Header -->
+	<div id="header">
+		<div class="container">
+			
+			<!-- Left Side Content -->
+			<div class="left-side">
+				
+				<!-- Logo -->
+				<div id="logo">
+					<a href=""><img src="{% static 'images/zhi.png' %}" alt=""></a>
+				</div>
+
+				<!-- Main Navigation -->
+				<nav id="navigation">
+					<ul id="responsive">
+
+						<li><a href="#">Home</a>
+							<ul class="dropdown-nav">
+								<li><a href="">Home</a></li>
+							</ul>
+						</li>
+
+						<li><a href="#" class="current">Dashboard</a>
+							<ul class="dropdown-nav">
+		
+								<li><a href="dashboard-manage-jobs.html">Jobs</a>
+									<ul class="dropdown-nav">
+										<li><a href="{% url 'list-job' %}">Home</a></li>
+										<li><a href="{% url 'create-job' %}">Create a Job</a></li>
+										<li><a href="{% url 'candidates' %}">Manage Applicants</a></li>
+										<li><a href="{% url 'admin:index' %}">Admin</a></li>
+									</ul>
+								</li>
+							</ul>
+						</li>
+					</ul>
+				</nav>
+				<div class="clearfix"></div>
+				<!-- Main Navigation / End -->
+				
+			</div>
+			<!-- Left Side Content / End -->
+		</div>
+	</div>
+	<!-- Header / End -->
+
+</header>
+<div class="clearfix"></div>
+<!-- Header Container / End -->
+
+
+<!-- Dashboard Container -->
+<div class="dashboard-container">
+
+	<!-- Dashboard Sidebar
+	================================================== -->
+	<div class="dashboard-sidebar">
+		<div class="dashboard-sidebar-inner" data-simplebar>
+			<div class="dashboard-nav-container">
+
+				<!-- Responsive Navigation Trigger -->
+				<a href="#" class="dashboard-responsive-nav-trigger">
+					<span class="hamburger hamburger--collapse" >
+						<span class="hamburger-box">
+							<span class="hamburger-inner"></span>
+						</span>
+					</span>
+					<span class="trigger-title">Dashboard Navigation</span>
+				</a>
+				
+				<!-- Navigation -->
+				<div class="dashboard-nav">
+					<div class="dashboard-nav-inner">
+
+						<ul data-submenu-title="Organize and Manage">
+							<li class="active-submenu"><a href="#"><i class="icon-material-outline-business-center"></i> Jobs</a>
+								<ul>
+									<li><a href="{% url 'list-job' %}">Home</a></li>
+									<li><a href="{% url 'manage-job' %}">Dashboard</a></li>
+									<li><a href="{% url 'candidates' %}">Manage Applicants</a></li>
+									<li><a href="{% url 'admin:index' %}">Admin</a></li>
+								</ul>	
+							</li>
+
+						</ul>
+
+						<ul data-submenu-title="Account">
+							<li><a href="{% url 'profile' %}"><i class="icon-material-outline-settings"></i> Profile</a></li>
+							<li><a href="{% url 'logout' %}"><i class="icon-material-outline-power-settings-new"></i> Logout</a></li>
+						</ul>
+						>
+						
+					</div>
+				</div>
+				<!-- Navigation / End -->
+
+			</div>
+		</div>
+	</div>
+	<!-- Dashboard Sidebar / End -->
+
+
+	<!-- Dashboard Content
+	================================================== -->
+	<div class="dashboard-content-container" data-simplebar>
+		<div class="dashboard-content-inner" >
+			
+			<!-- Dashboard Headline -->
+			<div class="dashboard-headline">
+				<h3>Post a Job</h3>
+
+				<!-- Breadcrumbs -->
+				<nav id="breadcrumbs" class="dark">
+					<ul>
+						<li><a href="#">Home</a></li>
+						<li><a href="#">Dashboard</a></li>
+						<li>Post a Job</li>
+					</ul>
+				</nav>
+			</div>
+	
+			<!-- Row -->
+			<div class="row">
+
+				<!-- Dashboard Box -->
+				<div class="col-xl-12">
+					<div class="dashboard-box margin-top-0">
+
+						<!-- Headline -->
+						<div class="headline">
+							
+							<h3><i class="icon-feather-folder-plus"></i> Job Submission Form</h3>
+							{% if messages %}
+							<ul class="messages">
+								{% for message in messages %}
+								<div class="alert notification success closeable" role="alert">
+								  {{ message  }}
+								</div>
+								{% endfor %}
+								{% endif %}
+							</ul>
+						</div>
+						
+						{% if message %}
+						<div class="alert alert-sucess alert-dismissible  show my-4" role="alert">
+						{{message}}
+						<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+						{% endif %}
+					  </div>
+						
+						
+		
+						<div class="content with-padding padding-bottom-10">
+							<form method="post" action="{% url 'create-job' %}">
+								<div class="row">
+
+								<div class="col-xl-4">
+									<div class="submit-field">
+										<h5>Job Title</h5>
+										<input type="text" name="title" class="with-border">
+									</div>
+								</div>
+								<div class="col-xl-4">
+									<div class="submit-field">
+										<h5>Job Category</h5>
+										<select class="selectpicker with-border" name="category" data-size="7" title="Select Category">
+											<option value="1">Full Time</option>
+											<option value="2">Part Time</option>
+											<option value="3">Internship</option>
+										</select>
+									</div>
+								</div>
+
+								<div class="col-xl-4">
+									<div class="submit-field">
+										<h5>Location</h5>
+										<div class="input-with-icon">
+											<div id="autocomplete-container">
+												<input id="autocomplete-input" class="with-border" name="location" type="text" placeholder="Type Address">
+											</div>
+											<i class="icon-material-outline-location-on"></i>
+										</div>
+									</div>
+								</div>
+
+								<div class="col-xl-3">
+									<div class="submit-field">
+										<h5>Salary</h5>
+										<div class="row">
+											<div class="col-xl-12">
+												<div class="input-with-icon">
+													<input class="with-border" type="text" name ="currency" placeholder="Salary">
+													<i class="currency">USD</i>
+												</div>
+											</div>
+					
+										</div>
+									</div>
+								</div>
+								<div class="col-xl-3">
+									<div class="submit-field">
+										<h5>Expiry Date</h5>
+										<div class="row">
+											<div class="col-xl-12">
+												<div class="input-with-icon">
+													<input class="with-border" type="date" name ="date" placeholder="Date">
+												</div>
+											</div>
+					
+										</div>
+									</div>
+								</div>
+
+								<div class="col-xl-3">
+									<div class="submit-field">
+										<h5>Vacancy Form</h5>
+										<div class="row">
+											<div class="col-xl-12">
+												<div class="input-with-icon">
+													<select class="selectpicker with-border" name="link" data-size="7" title="Select Form">
+														{% for fom in fom %}
+														<option value="{{fom}}">{{fom}}</option>
+														
+														{% endfor %}
+													</select>
+												</div>
+											</div>
+					
+										</div>
+									</div>
+								</div>
+
+								<div class="col-xl-3">
+									<div class="submit-field">
+										<h5>Job Category </h5>
+										<div class="row">
+											<div class="col-xl-12">
+												<div class="input-with-icon">
+													<select class="selectpicker with-border" name="cat" data-size="7" title="Select Category">
+														<option value="1">Internal</option>
+														<option value="2">External</option>
+														
+													</select>
+												</div>
+											</div>
+					
+										</div>
+									</div>
+								</div>
+
+								<div class="col-xl-12">
+									<div class="submit-field">
+										<h5>Job Description</h5>
+										<textarea cols="30" rows="5" class="with-border" name="description" spellcheck="true"></textarea>
+									</div>
+								</div>
+
+								<button type="submit" class="button full-width button-sliding-icon ripple-effect margin-top-10"><i class="fa fa-user-md"></i> Post a Job</button>
+							</form>
+							</div>
+						</div>
+					
+
+				</div>
+				</div>
+
+			
+
+			</div>
+			<!-- Row / End -->
+
+			<!-- Footer -->
+			<div class="footer-bottom-section">
+				<div class="container">
+					<div class="row">
+						<div class="col-xl-12 color">
+							©  <script>
+								var CurrentYear = new Date().getFullYear()
+								document.write(CurrentYear)
+							</script><span>&nbsp;&nbsp;</span>Primasys. All Rights Reserved.
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- Footer / End -->
+
+		</div>
+	</div>
+	<!-- Dashboard Content / End -->
+
+</div>
+<!-- Dashboard Container / End -->
+
+</div>
+<!-- Wrapper / End -->
+
+
+<!-- Scripts
+================================================== -->
+<script src="{% static 'js/jquery-3.3.1.min.js' %}"></script>
+<script src="{% static 'js/jquery-migrate-3.0.0.min.js' %}"></script>
+<script src="{% static 'js/mmenu.min.js' %}"></script>
+<script src="{% static 'js/tippy.all.min.js' %}"></script>
+<script src="{% static 'js/simplebar.min.js' %}"></script>
+<script src="{% static 'js/bootstrap-slider.min.js' %}"></script>
+<script src="{% static 'js/bootstrap-select.min.js' %}"></script>
+<script src="{% static 'js/snackbar.js' %}"></script>
+<script src="{% static 'js/clipboard.min.js' %}"></script>
+<script src="{% static 'js/counterup.min.js' %}"></script>
+<script src="{% static 'js/magnific-popup.min.js' %}"></script>
+<script src="{% static 'js/slick.min.js' %}"></script>
+<script src="{% static 'js/custom.js' %}"></script>
+
+<!-- Snackbar // documentation: https://www.polonel.com/snackbar/ -->
+<script>
+// Snackbar for user status switcher
+$('#snackbar-user-status label').click(function() { 
+	Snackbar.show({
+		text: 'Your status has been changed!',
+		pos: 'bottom-center',
+		showAction: false,
+		actionText: "Dismiss",
+		duration: 3000,
+		textColor: '#fff',
+		backgroundColor: '#383838'
+	}); 
+}); 
+</script>
+
+<!-- Chart.js // documentation: http://www.chartjs.org/docs/latest/ -->
+<script src="{% static 'js/chart.min.js ' %}"></script>
+<script>
+	Chart.defaults.global.defaultFontFamily = "Nunito";
+	Chart.defaults.global.defaultFontColor = '#888';
+	Chart.defaults.global.defaultFontSize = '14';
+
+	var ctx = document.getElementById('chart').getContext('2d');
+
+	var chart = new Chart(ctx, {
+		type: 'line',
+
+		// The data for our dataset
+		data: {
+			labels: ["January", "February", "March", "April", "May", "June"],
+			// Information about the dataset
+	   		datasets: [{
+				label: "Views",
+				backgroundColor: 'rgba(42,65,232,0.08)',
+				borderColor: '#2a41e8',
+				borderWidth: "3",
+				data: [196,132,215,362,210,252],
+				pointRadius: 5,
+				pointHoverRadius:5,
+				pointHitRadius: 10,
+				pointBackgroundColor: "#fff",
+				pointHoverBackgroundColor: "#fff",
+				pointBorderWidth: "2",
+			}]
+		},
+
+		// Configuration options
+		options: {
+
+		    layout: {
+		      padding: 10,
+		  	},
+
+			legend: { display: false },
+			title:  { display: false },
+
+			scales: {
+				yAxes: [{
+					scaleLabel: {
+						display: false
+					},
+					gridLines: {
+						 borderDash: [6, 10],
+						 color: "#d8d8d8",
+						 lineWidth: 1,
+	            	},
+				}],
+				xAxes: [{
+					scaleLabel: { display: false },  
+					gridLines:  { display: false },
+				}],
+			},
+
+		    tooltips: {
+		      backgroundColor: '#333',
+		      titleFontSize: 13,
+		      titleFontColor: '#fff',
+		      bodyFontColor: '#fff',
+		      bodyFontSize: 13,
+		      displayColors: false,
+		      xPadding: 10,
+		      yPadding: 10,
+		      intersect: false
+		    }
+		},
+
+
+});
+
+</script>
+
+
+<!-- Google Autocomplete -->
+<script>
+	function initAutocomplete() {
+		 var options = {
+		  types: ['(cities)'],
+		  // componentRestrictions: {country: "us"}
+		 };
+
+		 var input = document.getElementById('autocomplete-input');
+		 var autocomplete = new google.maps.places.Autocomplete(input, options);
+
+		if ($('.submit-field')[0]) {
+		    setTimeout(function(){ 
+		        $(".pac-container").prependTo("#autocomplete-container");
+		    }, 300);
+		}
+	}
+</script>
+
+<!-- Google API & Maps -->
+<!-- Geting an API Key: https://developers.google.com/maps/documentation/javascript/get-api-key -->
+<script src="https://maps.googleapis.com/maps/api/js?key=&libraries=places"></script>
+
+
+</body>
+</html>

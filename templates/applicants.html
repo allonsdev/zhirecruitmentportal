@@ -1,0 +1,660 @@
+{% load static %}
+{% load static i18n %}
+<!doctype html>
+<html lang="en">
+<head>
+
+<!-- Basic Page Needs
+================================================== -->
+<title>ZHI PORTAL</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<!-- CSS
+================================================== -->
+<link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet" />
+<!-- Nucleo Icons -->
+<link rel="manifest" href="{% static "assets/img/logohit.svg" %}">
+<link href="{% static "css/nucleo-icons.css" %}" rel="stylesheet" />
+<link href="{% static "css/nucleo-svg.css" %}"rel="stylesheet" />
+<!-- Font Awesome Icons -->
+<script src="https://kit.fontawesome.com/42d5adcbca.js" crossorigin="anonymous"></script>
+<link href="{% static "css/nucleo-svg.css" %}" rel="stylesheet" />
+<script src="{% static "js/core/bootstrap.min.js" %}"></script>
+<link rel="stylesheet" href="{% static "js/core/jquery.datetimepicker.min.css" %}" />
+<!-- CSS Files -->
+<link id="pagestyle" href="{% static "css/soft-ui-dashboard.css" %}" rel="stylesheet" /><link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet" />
+<!-- Nucleo Icons -->
+<link rel="manifest" href="{% static "assets/img/logohit.svg" %}">
+<link href="{% static "css/nucleo-icons.css" %}" rel="stylesheet" />
+<link href="{% static "css/nucleo-svg.css" %}"rel="stylesheet" />
+<!-- Font Awesome Icons -->
+<script src="https://kit.fontawesome.com/42d5adcbca.js" crossorigin="anonymous"></script>
+<link href="{% static "css/nucleo-svg.css" %}" rel="stylesheet" />
+<script src="{% static "js/core/bootstrap.min.js" %}"></script>
+<link rel="stylesheet" href="{% static "js/core/jquery.datetimepicker.min.css" %}" />
+<script src="http://code.jquery.com/jquery-1.11.3.min.js"></script>
+<link href="https://nightly.datatables.net/css/jquery.dataTables.css" rel="stylesheet" type="text/css" />
+<script src="https://nightly.datatables.net/js/jquery.dataTables.js"></script>
+<script src="https://cdn.datatables.net/plug-ins/1.10.20/api/sum().js"></script>
+<!-- CSS Files -->
+<link id="pagestyle" href="{% static "css/soft-ui-dashboard.css" %}" rel="stylesheet" /><link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet" />
+<!-- Nucleo Icons -->
+<link rel="manifest" href="{% static "assets/img/logohit.svg" %}">
+<link href="{% static "css/nucleo-icons.css" %}" rel="stylesheet" />
+<link href="{% static "css/nucleo-svg.css" %}"rel="stylesheet" />
+<!-- Font Awesome Icons -->
+<script src="https://kit.fontawesome.com/42d5adcbca.js" crossorigin="anonymous"></script>
+<link href="{% static "css/nucleo-svg.css" %}" rel="stylesheet" />
+<script src="{% static "js/core/bootstrap.min.js" %}"></script>
+<script src="{% static "js/core/jquery.min.js" %}"></script>
+<script src="{% static "js/core/jquery.min.js" %}"></script>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="{% static 'css/colors/blue.css' %}">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="{% static 'css/colors/blue.css' %}">
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- CSS -->
+<link rel="stylesheet" type="text/css" href="{% static 'vendors/styles/core.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static 'vendors/styles/icon-font.min.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static 'src/plugins/cropperjs/dist/cropper.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static 'vendors/styles/style.css' %}">
+<link rel="stylesheet" href="{% static "js/core/jquery.datetimepicker.min.css" %}" />
+<link rel="stylesheet" type="text/css" href="{% static "vendors/styles/core.css" %}">
+<link rel="stylesheet" type="text/css" href="{% static "vendors/styles/icon-font.min.css" %}">
+<link rel="stylesheet" type="text/css" href="{% static "src/plugins/datatables/css/dataTables.bootstrap4.min.css" %}">
+<link rel="stylesheet" type="text/css" href="{% static "src/plugins/datatables/css/responsive.bootstrap4.min.css" %}">
+<link rel="stylesheet" type="text/css" href="{% static "vendors/styles/style.css" %}">
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-119386393-1"></script>
+<script>
+	window.dataLayer = window.dataLayer || [];
+	function gtag(){dataLayer.push(arguments);}
+	gtag('js', new Date());
+
+	gtag('config', 'UA-119386393-1');
+</script>
+
+</head>
+<body class="gray">
+
+<!-- Wrapper -->
+<div id="wrapper">
+
+<!-- Header Container
+================================================== -->
+<header id="header-container" class="fullwidth dashboard-header not-sticky">
+
+	<!-- Header -->
+	<div id="header">
+		<div class="container">
+			
+			<!-- Left Side Content -->
+			<div class="left-side">
+				
+				<div id="logo">
+					<a href=""><img src="{% static 'images/zhi.png' %}" alt=""></a>
+				</div>
+				<nav id="navigation">
+					<ul id="responsive">
+
+						<li><a href="#">Home</a>
+							<ul class="dropdown-nav">
+								<li><a href="">Home</a></li>
+							</ul>
+						</li>
+
+						<li><a href="#" class="current">Dashboard</a>
+							<ul class="dropdown-nav">
+		
+								<li><a href="dashboard-manage-jobs.html">Jobs</a>
+									<ul class="dropdown-nav">
+										<li><a href="{% url 'list-job' %}">Home</a></li>
+										<li><a href="{% url 'create-job' %}">Create a Job</a></li>
+										<li><a href="{% url 'candidates' %}">Manage Applicants</a></li>
+										<li><a href="{% url 'admin:index' %}">Admin</a></li>
+                                        <li><a href="{% url 'applicants' %}">Admin</a></li>
+                                        <li><a href="{% url 'dashboard' %}">Admin</a></li>
+										<li><a href="{% url 'logout' %}"><i class="icon-material-outline-power-settings-new"></i> Logout</a></li>
+
+									</ul>
+								</li>
+							</ul>
+						</li>
+					</ul>
+				</nav>
+				<div class="clearfix"></div>
+				<!-- Main Navigation / End -->
+				
+			</div>
+			<!-- Left Side Content / End -->
+
+				<!-- Mobile Navigation Button -->
+				<span class="mmenu-trigger">
+					<button class="hamburger hamburger--collapse" type="button">
+						<span class="hamburger-box">
+							<span class="hamburger-inner"></span>
+						</span>
+					</button>
+				</span>
+
+			</div>
+			<!-- Right Side Content / End -->
+
+		</div>
+	</div>
+	<!-- Header / End -->
+</header>
+<div class="clearfix"></div>
+<!-- Header Container / End -->
+
+
+<!-- Dashboard Container -->
+<div class="dashboard-container">
+
+	<!-- Dashboard Sidebar
+	================================================== -->
+	<div class="dashboard-sidebar">
+		<div class="dashboard-sidebar-inner" data-simplebar>
+			<div class="dashboard-nav-container">
+
+				<!-- Responsive Navigation Trigger -->
+				<a href="#" class="dashboard-responsive-nav-trigger">
+					<span class="hamburger hamburger--collapse" >
+						<span class="hamburger-box">
+							<span class="hamburger-inner"></span>
+						</span>
+					</span>
+					<span class="trigger-title">Dashboard Navigation</span>
+				</a>
+				
+				<!-- Navigation -->
+				<div class="dashboard-nav">
+					<div class="dashboard-nav-inner">				
+						<ul data-submenu-title="Organize and Manage">
+							<li class="active-submenu"><a href="#"><i class="icon-material-outline-business-center"></i> Jobs</a>
+								<ul>
+									<li><a href="{% url 'list-job' %}">Home</a></li>
+									<li><a href="{% url 'manage-job' %}">Dashboard</a></li>
+									<li><a href="{% url 'candidates' %}">Manage Applicants</a></li>
+									<li><a href="{% url 'admin:index' %}">Admin</a></li>
+								</ul>	
+							</li>
+
+						</ul>
+
+						<ul data-submenu-title="Account">
+							<li><a href="{% url 'profile' %}"><i class="icon-material-outline-settings"></i> Profile</a></li>
+							<li><a href="{% url 'logout' %}"><i class="icon-material-outline-power-settings-new"></i> Logout</a></li>
+						</ul>
+						
+					</div>
+				</div>
+				<!-- Navigation / End -->
+
+			</div>
+		</div>
+	</div>
+	<!-- Dashboard Sidebar / End -->
+
+
+	<!-- Dashboard Content
+	================================================== -->
+	<div class="dashboard-content-container" data-simplebar>
+		<div class="dashboard-content-inner" >
+			
+			<!-- Dashboard Headline -->
+			<div class="dashboard-headline">
+				<h3>Settings</h3>
+
+				<!-- Breadcrumbs -->
+				<nav id="breadcrumbs" class="dark">
+					<ul>
+						<li><a href="#">Home</a></li>
+						<li><a href="#">Dashboard</a></li>
+						<li>Settings</li>
+					</ul>
+				</nav>
+			</div>
+	
+			<!-- Row -->
+		<form role="form" action="{% url 'shortcan' %}" method="post">
+			{% csrf_token %}
+			<div class="row">
+                <div class="row">
+                    <div class="col-12">
+                      <div class="card mb-4">
+                        <div class="card-header pb-0">
+                          <h6>Shortlisted Candidates Table</h6>
+                        </div>   
+                        <div class="card-box mb-30">
+						
+                                <div class="pb-20">
+									<table class="table hover data-table-export nowrap">
+                                        <thead>
+                                            <tr>
+												<th class="table-plus datatable-nosort"></th>
+                                                <th class="table-plus datatable-nosort">First Name</th>
+                                                <th>Surname</th>
+                                                <th>Location</th>
+												<th>Contact</th>                                  
+                                                <th>CV</th>
+            
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+											{% for b in ss %}
+                                            <tr class="">
+												<td>
+													<div class="dt-checkbox">
+														<input type="checkbox" name="select_all" value="{{b.id}}" id="example-select-all">
+														<span class="dt-checkbox-label"></span>
+													</div
+		
+												</td>
+                                                <td class="table-plus">{{b.account.firstname}}</td>
+                                                <td class="">{{b.account.surname}}</td>
+                                                <td class="">{{b.account.locate}}</td>
+                                                <td class="">{{b.account.contact}}</td>
+                                                <td class=""><a href="{{b.account.cv.url}}" download><i class="icon-material-outline-business"></i> CV</a></td>
+												
+                                              </tr>
+											  {% endfor %}
+											  
+
+                                
+                                            
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                      </div>
+
+					
+                    </div>
+            
+                  </div>
+
+			</div>
+
+            <div class="row">
+                <div class="row">
+                    <div class="col-12">
+                      <div class="card mb-4">
+                        <div class="card-header pb-0">
+                          <h6>Interviewed Candidates Table</h6>
+                        </div>   
+                        <div class="card-box mb-30">
+						
+                                <div class="pb-20">
+									<table class="table hover data-table-export nowrap">
+                                        <thead>
+                                            <tr>
+												<th class="table-plus datatable-nosort"></th>
+                                                <th class="table-plus datatable-nosort">First Name</th>
+                                                <th>Surname</th>
+                                                <th>Location</th>
+												<th>Contact</th>                                  
+                                                <th>CV</th>
+            
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+											{% for b in inn %}
+                                            <tr class="">
+												<td>
+													<div class="dt-checkbox">
+														<input type="checkbox" name="select_all" value="{{b.id}}" id="example-select-all">
+														<span class="dt-checkbox-label"></span>
+													</div
+		
+												</td>
+                                                <td class="table-plus">{{b.account.firstname}}</td>
+                                                <td class="">{{b.account.surname}}</td>
+                                                <td class="">{{b.account.locate}}</td>
+                                                <td class="">{{b.account.contact}}</td>
+                                                <td class=""><a href="{{b.account.cv.url}}" download><i class="icon-material-outline-business"></i> CV</a></td>
+												
+                                              </tr>
+											  {% endfor %}
+											  
+
+                                
+                                            
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                      </div>
+
+					
+                    </div>
+            
+                  </div>
+
+			</div>
+            <div class="row">
+                <div class="row">
+                    <div class="col-12">
+                      <div class="card mb-4">
+                        <div class="card-header pb-0">
+                          <h6>Blacklisted Candidates Table</h6>
+                        </div>   
+                        <div class="card-box mb-30">
+						
+                                <div class="pb-20">
+									<table class="table hover data-table-export nowrap">
+                                        <thead>
+                                            <tr>
+												<th class="table-plus datatable-nosort"></th>
+                                                <th class="table-plus datatable-nosort">First Name</th>
+                                                <th>Surname</th>
+                                                <th>Location</th>
+												<th>Contact</th>                                  
+                                                <th>CV</th>
+            
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+											{% for b in a %}
+                                            <tr class="">
+												<td>
+													<div class="dt-checkbox">
+														<input type="checkbox" name="select_all" value="{{b.id}}" id="example-select-all">
+														<span class="dt-checkbox-label"></span>
+													</div
+		
+												</td>
+                                                <td class="table-plus">{{b.account.firstname}}</td>
+                                                <td class="">{{b.account.surname}}</td>
+                                                <td class="">{{b.account.locate}}</td>
+                                                <td class="">{{b.account.contact}}</td>
+                                                <td class=""><a href="{{b.account.cv.url}}" download><i class="icon-material-outline-business"></i> CV</a></td>
+												
+                                              </tr>
+											  {% endfor %}
+											  
+
+                                
+                                            
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                      </div>
+
+					
+                    </div>
+            
+                  </div>
+
+			</div>
+		</form>
+			<!-- Row / End -->
+
+		</div>
+	</div>
+	<!-- Dashboard Content / End -->
+
+</div>
+<!-- Dashboard Container / End -->
+
+</div>
+
+<!-- Wrapper / End -->
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.20/jquery.datetimepicker.min.css"
+integrity="sha256-DOS9W6NR+NFe1fUhEE0PGKY/fubbUCnOfTje2JMDw3Y=" crossorigin="anonymous" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.20/jquery.datetimepicker.full.min.js"
+integrity="sha256-FEqEelWI3WouFOo2VWP/uJfs1y8KJ++FLh2Lbqc8SJk=" crossorigin="anonymous"></script>
+<script>
+
+		
+$(document).ready(function() {
+	
+	
+	var table= $('.data-table-export').DataTable({
+		initComplete: function () {
+            this.api().columns().every( function () {
+                var column = this;
+                var select = $('<select><option value=""></option></select>')
+                    .appendTo( $(column.footer()).empty() )
+                    .on( 'change', function () {
+                        var val = $.fn.dataTable.util.escapeRegex(
+                            $(this).val()
+                        );
+ 
+                        column
+                            .search( val ? '^'+val+'$' : '', true, false )
+                            .draw();
+                    } );
+ 
+                column.data().unique().sort().each( function ( d, j ) {
+                    select.append( '<option value="'+d+'">'+d+'</option>' )
+                } );
+            } );
+        },
+		scrollCollapse: true,
+		autoWidth: false,
+		responsive: true,
+		columnDefs: [{
+			targets: "datatable-nosort",
+			orderable: false,
+		}],
+		"lengthMenu": [[10, 25, 50, -1], [10, 25, 50, "All"]],
+		"language": {
+			"info": "_START_-_END_ of _TOTAL_ entries",
+			searchPlaceholder: "Search",
+			paginate: {
+				next: '<i class="ion-chevron-right"></i>',
+				previous: '<i class="ion-chevron-left"></i>'  
+			}
+		},
+		dom: 'Bfrtp',
+		buttons: [
+		'copy', 'csv', 'pdf', 'print'
+		]
+	});
+} );
+
+</script>
+ <script>
+  jQuery('#datetimepicker1').datetimepicker();
+</script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/js/bootstrap.min.js" integrity="sha384-vBWWzlZJ8ea9aCX4pEW3rVHjgjt7zpkNpZk+02D9phzyeVkE+jo0ieGizqPLForn" crossorigin="anonymous"></script>
+<script src="{% static "js/core/popper.min.js" %}"></script>
+<script src="{% static "js/core/bootstrap.min.js" %}"></script>
+<script src="{% static "js/plugins/perfect-scrollbar.min.js" %}"></script>
+<script src="{% static "js/plugins/smooth-scrollbar.min.js" %}"></script>
+<script src="{% static "js/script.js" %}"></script>
+<script src="{% static "vendors/scripts/core.js" %}"></script>
+<script src="{% static "vendors/scripts/script.min.js" %}"></script>
+<script src="{% static "vendors/scripts/process.js" %}"></script>
+<script src="{% static "vendors/scripts/layout-settings.js" %}"></script>
+<script src="{% static 'vendors/scripts/core.js' %}"></script>
+<script src="{% static 'vendors/scripts/script.min.js' %}"></script>
+<script src="{% static 'vendors/scripts/process.js' %}"></script>
+<script src="{% static 'vendors/scripts/layout-settings.js' %}"></script>
+<script src="{% static 'src/plugins/cropperjs/dist/cropper.js' %}"></script>
+<script src="{% static 'js/jquery-3.3.1.min.js' %}"></script>
+<script src="{% static 'js/jquery-migrate-3.0.0.min.js' %}"></script>
+
+<script src="{% static 'js/mmenu.min.js' %}"></script>
+<script src="{% static 'js/tippy.all.min.js' %}"></script>
+<script src="{% static 'js/simplebar.min.js' %}"></script>
+<script src="{% static 'js/bootstrap-slider.min.js' %}"></script>
+<script src="{% static 'js/bootstrap-select.min.js' %}"></script>
+<script src="{% static 'js/snackbar.js' %}"></script>
+<script src="{% static 'js/clipboard.min.js' %}"></script>
+<script src="{% static 'js/counterup.min.js' %}"></script>
+<script src="{% static 'js/magnific-popup.min.js' %}"></script>
+<script src="{% static 'js/slick.min.js' %}"></script>
+<script src="{% static 'js/custom.js' %}"></script>
+<script src="{% static "vendors/scripts/core.js" %}"></script>
+<script src="{% static "vendors/scripts/script.min.js" %}"></script>
+<script src="{% static "vendors/scripts/process.js" %}"></script>
+<script src="{% static "vendors/scripts/layout-settings.js" %}"></script>
+<script src="{% static "src/plugins/datatables/js/jquery.dataTables.min.js" %}"></script>
+<script src="{% static "src/plugins/datatables/js/dataTables.bootstrap4.min.js" %}"></script>
+<script src="{% static "src/plugins/datatables/js/dataTables.fixedHeader.min.js" %}"></script>
+<script src="{% static "src/plugins/datatables/js/dataTables.responsive.min.js" %}"></script>
+<script src="{% static "src/plugins/datatables/js/responsive.bootstrap4.min.js" %}"></script>
+<script src="{% static "src/plugins/datatables/js/dataTables.buttons.min.js" %}"></script>
+<script src="{% static "src/plugins/datatables/js/buttons.bootstrap4.min.js" %}"></script>
+<script src="{% static "src/plugins/datatables/js/buttons.print.min.js" %}"></script>
+<script src="{% static "src/plugins/datatables/js/buttons.html5.min.js" %}"></script>
+<script src="{% static "src/plugins/datatables/js/buttons.flash.min.js" %}"></script>
+<script src="{% static "src/plugins/datatables/js/pdfmake.min.js" %}"></script>
+<script src="{% static "src/plugins/datatables/js/vfs_fonts.js" %}"></script>
+<script src="{% static "vendors/scripts/datatable-setting.js" %}"></script>
+
+<script>
+	window.addEventListener('DOMContentLoaded', function () {
+		var image = document.getElementById('image');
+		var cropBoxData;
+		var canvasData;
+		var cropper;
+
+		$('#modal').on('shown.bs.modal', function () {
+			cropper = new Cropper(image, {
+				autoCropArea: 0.5,
+				dragMode: 'move',
+				aspectRatio: 3 / 3,
+				restore: false,
+				guides: false,
+				center: false,
+				highlight: false,
+				cropBoxMovable: false,
+				cropBoxResizable: false,
+				toggleDragModeOnDblclick: false,
+				ready: function () {
+					cropper.setCropBoxData(cropBoxData).setCanvasData(canvasData);
+				}
+			});
+		}).on('hidden.bs.modal', function () {
+			cropBoxData = cropper.getCropBoxData();
+			canvasData = cropper.getCanvasData();
+			cropper.destroy();
+		});
+	});
+</script>
+<!-- Snackbar // documentation: https://www.polonel.com/snackbar/ -->
+<script>
+// Snackbar for user status switcher
+$('#snackbar-user-status label').click(function() { 
+	Snackbar.show({
+		text: 'Your status has been changed!',
+		pos: 'bottom-center',
+		showAction: false,
+		actionText: "Dismiss",
+		duration: 3000,
+		textColor: '#fff',
+		backgroundColor: '#383838'
+	}); 
+}); 
+</script>
+
+<!-- Chart.js // documentation: http://www.chartjs.org/docs/latest/ -->
+<script src="js/chart.min.js"></script>
+<script>
+	Chart.defaults.global.defaultFontFamily = "Nunito";
+	Chart.defaults.global.defaultFontColor = '#888';
+	Chart.defaults.global.defaultFontSize = '14';
+
+	var ctx = document.getElementById('chart').getContext('2d');
+
+	var chart = new Chart(ctx, {
+		type: 'line',
+
+		// The data for our dataset
+		data: {
+			labels: ["January", "February", "March", "April", "May", "June"],
+			// Information about the dataset
+	   		datasets: [{
+				label: "Views",
+				backgroundColor: 'rgba(42,65,232,0.08)',
+				borderColor: '#2a41e8',
+				borderWidth: "3",
+				data: [196,132,215,362,210,252],
+				pointRadius: 5,
+				pointHoverRadius:5,
+				pointHitRadius: 10,
+				pointBackgroundColor: "#fff",
+				pointHoverBackgroundColor: "#fff",
+				pointBorderWidth: "2",
+			}]
+		},
+
+		// Configuration options
+		options: {
+
+		    layout: {
+		      padding: 10,
+		  	},
+
+			legend: { display: false },
+			title:  { display: false },
+
+			scales: {
+				yAxes: [{
+					scaleLabel: {
+						display: false
+					},
+					gridLines: {
+						 borderDash: [6, 10],
+						 color: "#d8d8d8",
+						 lineWidth: 1,
+	            	},
+				}],
+				xAxes: [{
+					scaleLabel: { display: false },  
+					gridLines:  { display: false },
+				}],
+			},
+
+		    tooltips: {
+		      backgroundColor: '#333',
+		      titleFontSize: 13,
+		      titleFontColor: '#fff',
+		      bodyFontColor: '#fff',
+		      bodyFontSize: 13,
+		      displayColors: false,
+		      xPadding: 10,
+		      yPadding: 10,
+		      intersect: false
+		    }
+		},
+
+
+});
+
+</script>
+
+
+<!-- Google Autocomplete -->
+<script>
+	function initAutocomplete() {
+		 var options = {
+		  types: ['(cities)'],
+		  // componentRestrictions: {country: "us"}
+		 };
+
+		 var input = document.getElementById('autocomplete-input');
+		 var autocomplete = new google.maps.places.Autocomplete(input, options);
+
+		if ($('.submit-field')[0]) {
+		    setTimeout(function(){ 
+		        $(".pac-container").prependTo("#autocomplete-container");
+		    }, 300);
+		}
+	}
+</script>
+
+<!-- Google API -->
+<script src="https://maps.googleapis.com/maps/api/js?key=&libraries=places&callback=initAutocomplete"></script>
+
+
+</body>
+</html>
